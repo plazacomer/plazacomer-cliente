@@ -1,9 +1,9 @@
 name: CI
 
+# Solo manual (Actions → este workflow → Run workflow): no corre en push ni en PR, para no
+# gastar minutos de Actions en cada cambio. Lánzalo antes de fusionar algo delicado.
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
