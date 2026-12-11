@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { numericFilter } from '#lib/numeric-input.js';
 	import { vendedor } from '#lib/stores/vendedor.svelte.js';
 	import { loyalty, rewardLabel } from '#lib/stores/loyalty.svelte.js';
 	import { fmtCOP } from '#lib/utils.js';
@@ -100,6 +101,7 @@
 			<input
 				bind:value={threshold}
 				type="number"
+				use:numericFilter={'decimal'}
 				min="1"
 				placeholder="5"
 				class="h-11 w-full rounded-xl border px-3.5 text-[14px] outline-none"
@@ -160,6 +162,7 @@
 				<input
 					bind:value={minimumAmount}
 					type="number"
+				use:numericFilter={'decimal'}
 					min="0"
 					placeholder="20000"
 					class="mt-2.5 h-11 w-full rounded-xl border px-3.5 text-[14px] outline-none"
@@ -205,6 +208,7 @@
 				<input
 					bind:value={rewardValue}
 					type="number"
+				use:numericFilter={'decimal'}
 					min="0"
 					placeholder={rewardType === 'discount_percent' ? '20' : '10000'}
 					class="mt-2.5 h-11 w-full rounded-xl border px-3.5 text-[14px] outline-none"

@@ -1,11 +1,12 @@
 <script lang="ts">
 	import type { HTMLInputAttributes, HTMLInputTypeAttribute } from 'svelte/elements';
 	import { cn, type WithElementRef } from '#lib/utils.js';
+	import { numericFilter, resolveNumericFilter, type NumericFilter } from '#lib/numeric-input.js';
 
 	type InputType = Exclude<HTMLInputTypeAttribute, 'file'>;
 
 	type Props = WithElementRef<
-		Omit<HTMLInputAttributes, 'type'> &
+		Omit<HTMLInputAttributes, 'type'> & { filter?: NumericFilter | 'off' } &
 			({ type: 'file'; files?: FileList } | { type?: InputType; files?: undefined })
 	>;
 
@@ -15,9 +16,12 @@
 		type,
 		files = $bindable(),
 		class: className,
+		filter,
 		'data-slot': dataSlot = 'input',
 		...restProps
 	}: Props = $props();
+
+	const mode = $derived(resolveNumericFilter(type, restProps.inputmode, filter));
 </script>
 
 {#if type === 'file'}
@@ -43,6 +47,7 @@
 		)}
 		{type}
 		bind:value
+		use:numericFilter={mode}
 		{...restProps}
 	/>
 {/if}
